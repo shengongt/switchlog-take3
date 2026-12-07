@@ -13,8 +13,8 @@ def data_dir() -> Path:
     override = os.environ.get("SWITCHLOG_DATA_DIR")
     if override:
         path = Path(override)
-    elif "SNAP_USER_DATA" in os.environ:
-        path = Path(os.environ["SNAP_USER_DATA"])
+    elif "SNAP_USER_COMMON" in os.environ:
+        path = Path(os.environ["SNAP_USER_COMMON"])
     else:
         path = Path(user_data_dir(APP_NAME))
     path.mkdir(parents=True, exist_ok=True)
